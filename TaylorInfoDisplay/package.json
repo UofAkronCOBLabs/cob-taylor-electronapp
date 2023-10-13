@@ -1,0 +1,14 @@
+{
+  "name": "taylorinfodisplay",
+  "version": "1.0.0",
+  "description": "Interactive Information Display in the Taylor Institute",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "author": "sa_cjf107",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^26.3.0"
+  }
+}
