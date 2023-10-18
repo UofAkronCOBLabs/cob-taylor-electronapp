@@ -9,6 +9,6 @@
   "author": "sa_cjf107",
   "license": "ISC",
   "devDependencies": {
-    "electron": "^26.3.0"
+    "electron": "^26.4.0"
   }
 }
