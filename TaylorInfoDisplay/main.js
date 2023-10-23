@@ -12,34 +12,47 @@ const buttonUrls = [
 
 const createWindow = () => {
     const win = new BrowserWindow({
-        width: 1600,
-        height: 900,
+        minWidth: 1280,
+        minHeight: 720,
         webPreferences: {
             preload: path.join(__dirname, 'preload.js')
-        }
+        },
+        fullscreen: true,
+        movable: false,
+        resizable: false,
+        kiosk: true,
+        autoHideMenuBar: true,
+        alwaysOnTop: false
     });
 
     ipcMain.on('button-click', (event, button) => {
-        if(button == -1)
+        if(button == -1) {
             win.setBrowserView(null);
-        else {
-            win.setBrowserView(createBrowserView(win, button));
+            currentView = new BrowserView();
+        } else {
+            updateBrowserView(win, button);
         }
     });
 
     win.loadFile('index.html');
+    return win;
 }
 
-const createBrowserView = (win, button) => {
+var currentView = null;
+
+const padding = 50, bottomPadding = 200;
+
+const updateBrowserView = (win, button) => {
     const url = buttonUrls[button];
-    const view = new BrowserView();
-    view.setBounds({ x: 20, y: 20, width: win.getSize()[0] - 40, height: win.getSize()[1] - 260 });
-    view.webContents.loadURL(url);
-    return view;
+    currentView.setBounds({ x: padding, y: padding, width: win.getSize()[0] - 2*padding, height: win.getSize()[1] - bottomPadding });
+    currentView.webContents.loadURL(url).then(() => {
+        win.setBrowserView(currentView);
+    });
 }
 
 app.whenReady().then(() => {
-    createWindow();
+    currentView = new BrowserView();
+    const win = createWindow();
     app.on('activate', () => {
         if (BrowserWindow.getAllWindows().length === 0) createWindow()
     });

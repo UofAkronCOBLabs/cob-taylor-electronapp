@@ -85,6 +85,25 @@
     box-shadow: 2px 2px 4px #fff;
 }
 
+.browserControls {
+    padding: 40px;
+    width: 100%;
+    height: 100vh;
+    box-sizing: border-box;
+    margin: auto;
+}
+
+.browserControls .browserBox {
+    height: calc(100vh - 180px);
+}
+
+.browserControls .controlBox {
+    display: block;
+    width: 80%;
+    margin: auto;
+    padding: 20px 0;
+}
+
 .frameDisplay {
     width: 100%;
     height: 80%;
@@ -95,5 +114,6 @@
     padding: 16px;
     background-color: #041E42;
     color: white;
+    text-align: center;
     font-size: 1.5em;
 }
