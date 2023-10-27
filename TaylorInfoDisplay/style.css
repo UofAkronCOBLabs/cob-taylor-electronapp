@@ -48,6 +48,15 @@
     background-repeat: repeat;
 }
 
+.bg-blue {
+    background-color: hsl(215, 89%, 14%);
+    opacity: 1;
+    background-image:  linear-gradient(135deg, hsl(215, 89%, 24%) 25%, transparent 25%), linear-gradient(225deg, hsl(215, 89%, 24%) 25%, transparent 25%), linear-gradient(45deg, hsl(215, 89%, 24%) 25%, transparent 25%), linear-gradient(315deg, hsl(215, 89%, 24%) 25%, hsl(215, 89%, 14%) 25%);
+    background-position:  30px 0, 30px 0, 0 0, 0 0;
+    background-size: 60px 60px;
+    background-repeat: repeat;
+}
+
 .bodyDiv {
     padding: 10px 40px;
 }
@@ -61,18 +70,30 @@
     padding: 12px;
 }
 
-.buttonsTable td div {
+.buttonsTable td div.btn-img {
     user-select: none;
     padding: 24px;
-    width: 200px;
+    min-width: 20vh;
+    min-height: 20vh;
     margin: 1px;
-    text-align: center;
     backdrop-filter: blur(4px) saturate(0%) brightness(100%);
+    background-image: linear-gradient(0deg, #87444488, #44448788); 
+    background-position: 0 0;
+    background-size: 100% 100%;
     box-shadow: 4px 4px 8px #000;
     color: white;
-    font-size: 2em;
     position: relative;
     cursor: pointer;
+}
+
+.buttonsTable td div.btn-img div {
+    font-size: 2em;
+    text-align: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: 0;
+    transform: translate(-50%, -50%);
 }
 
 .buttonsTable td div:hover {
