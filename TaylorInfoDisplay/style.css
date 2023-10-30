@@ -57,6 +57,10 @@
     background-repeat: repeat;
 }
 
+.bg-navy {
+    background-color: #041E42;
+}
+
 .bodyDiv {
     padding: 10px 40px;
 }
@@ -96,13 +100,13 @@
     transform: translate(-50%, -50%);
 }
 
-.buttonsTable td div:hover {
+.buttonsTable td div.btn-img:hover {
     left: 2px;
     top: 2px;
     box-shadow: 2px 2px 4px #000;
 }
 
-.buttonsTable td div:active {
+.buttonsTable td div.btn-img:active {
     box-shadow: 2px 2px 4px #fff;
 }
 
