@@ -12,8 +12,8 @@ const buttonUrls = [
 
 const createWindow = () => {
     const win = new BrowserWindow({
-        minWidth: 1280,
-        minHeight: 720,
+        minWidth: 600,
+        minHeight: 400,
         webPreferences: {
             preload: path.join(__dirname, 'preload.js')
         },
