@@ -10,6 +10,11 @@ const buttonUrls = [
     'https://www.uakron.edu/cba/centers-and-institutes/taylor/index.dot'
 ];
 
+const viewPrefs = {
+    sandbox: true,
+    disableDialogs: true
+}
+
 const createWindow = () => {
     const win = new BrowserWindow({
         minWidth: 600,
@@ -28,7 +33,10 @@ const createWindow = () => {
     ipcMain.on('button-click', (event, button) => {
         if(button == -1) {
             win.setBrowserView(null);
-            currentView = new BrowserView();
+            currentView = new BrowserView(viewPrefs);
+        } else if(button == -2) {
+            currentView.webContents.goBack();
+            updateBackButton(win);
         } else {
             updateBrowserView(win, button);
         }
@@ -38,20 +46,58 @@ const createWindow = () => {
     return win;
 }
 
-var currentView = null;
+var idleId = 0;
 
-const padding = 50, bottomPadding = 200;
+const clearIdling = () => {
+    clearTimeout(idleId);
+};
 
-const updateBrowserView = (win, button) => {
-    const url = buttonUrls[button];
-    currentView.setBounds({ x: padding, y: padding, width: win.getSize()[0] - 2*padding, height: win.getSize()[1] - bottomPadding });
-    currentView.webContents.loadURL(url).then(() => {
-        win.setBrowserView(currentView);
+const resetIdling = (win) => {
+    clearIdling();
+    idleId = setTimeout(triggerIdling, 1000 * 60 * 3, win);
+}
+
+const triggerIdling = (win) => {
+    clearIdling();
+    win.loadFile('index.html').then(() => {
+        win.setBrowserView(null);
+        currentView = new BrowserView(viewPrefs);
     });
 }
 
+var currentView = null;
+
+const padding = 50, bottomPadding = 300;
+
+const updateBrowserView = (win, button) => {
+    const url = buttonUrls[button];
+    currentView.webContents.setWindowOpenHandler(({url}) => {
+        return { action: 'deny' };
+    });
+    currentView.webContents.on('did-navigate-in-page', (event) => {
+        updateBackButton(win);
+    });
+    currentView.webContents.on('did-navigate', (event) => {
+        updateBackButton(win);
+    });
+    currentView.setBounds({ x: padding, y: padding, width: win.getSize()[0] - 2*padding, height: win.getSize()[1] - bottomPadding });
+    currentView.webContents.loadURL(url).then(() => {
+        updateBackButton(win);
+        win.setBrowserView(currentView);
+        resetIdling(win);
+    });
+}
+
+const updateBackButton = (win) => {
+    resetIdling(win);
+    if(currentView.webContents.canGoBack()) {
+        win.webContents.send('disable-back-button', false);
+    } else
+        win.webContents.send('disable-back-button', true);
+}
+
 app.whenReady().then(() => {
-    currentView = new BrowserView();
+    currentView = new BrowserView(viewPrefs);
     const win = createWindow();
     app.on('activate', () => {
         if (BrowserWindow.getAllWindows().length === 0) createWindow()

@@ -8,8 +8,14 @@
     overflow-x: hidden;
     overflow-y: hidden;
 }
+
+.vcenter {
+    --padspace: calc(100vh - 900px);
+    padding: calc(var(--padspace) / 2) 0;
+}
+
 .header {
-    padding: 10px;
+    padding: 0 10px 10px 10px;
     margin: 12px auto;
     color: #000;
     width: 100%;
@@ -83,7 +89,7 @@
 }
 
 .buttonsTable td {
-    padding: 12px;
+    padding: 24px;
 }
 
 .buttonsTable td div.btn-img {
@@ -159,13 +165,13 @@
 
 .browserControls .browserBox {
     animation: 1s 1 normal openBrowserPage;
-    height: calc(100vh - 180px);
+    height: calc(100vh - 280px);
 }
 
 .browserControls .controlBox {
     display: block;
-    width: 80%;
-    margin: auto;
+    width: max-content;
+    margin-left: auto;
     padding: 20px 0;
 }
 
@@ -174,9 +180,17 @@
     height: 80%;
 }
 
+.disabled {
+    display: none !important;
+}
+
 .backButton {
-    width: 100%;
-    padding: 16px;
+    width: 150px;
+    height: 150px;
+    display: inline-block;
+    box-sizing: border-box;
+    padding: 5px;
+    margin: 0 15px;
     background-color: white;
     color: #041E42;
     text-align: center;
