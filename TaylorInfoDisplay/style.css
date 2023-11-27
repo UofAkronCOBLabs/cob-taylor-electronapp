@@ -64,6 +64,13 @@
 .bg-navy {
     background-color: #041E42;
 }
+.bg-navyfade {
+    background-image: linear-gradient(0deg, #004C9D, #041E42); 
+}
+.bg-text {
+    background-color: #041E42;
+    padding: 0 4px;
+}
 
 .bodyDiv {
     padding: 10px 40px;
@@ -86,7 +93,7 @@
     min-height: 20vmin;
     margin: 1px;
     backdrop-filter: blur(4px) saturate(0%) brightness(100%);
-    background-image: linear-gradient(0deg, #87444488, #44448788); 
+    background-image: linear-gradient(0deg, #004C9D, #041E42); 
     background-position: 0 0;
     background-size: 100% 100%;
     box-shadow: 4px 4px 8px #000;
