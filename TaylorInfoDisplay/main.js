@@ -1,4 +1,5 @@
 const {app, BrowserWindow, ipcMain, BrowserView} = require('electron');
+const { clear } = require('node:console');
 const path = require('node:path');
 
 const buttonUrls = [
@@ -12,7 +13,10 @@ const buttonUrls = [
 
 const viewPrefs = {
     sandbox: true,
-    disableDialogs: true
+    disableDialogs: true,
+    webPreferences: {
+        preload: path.join(__dirname, 'browser-preload.js')
+    }
 }
 
 const createWindow = () => {
@@ -41,6 +45,9 @@ const createWindow = () => {
             updateBrowserView(win, button);
         }
     });
+    ipcMain.on('webview-scrolled', (event) => {
+        resetIdling(win);
+    });
 
     win.loadFile('index.html');
     return win;
@@ -52,9 +59,18 @@ const clearIdling = () => {
     clearTimeout(idleId);
 };
 
+const IdleMinutes = 3;
+const ExtendedIdleMinutes = 6;
+
 const resetIdling = (win) => {
     clearIdling();
-    idleId = setTimeout(triggerIdling, 1000 * 60 * 3, win);
+    idleId = setTimeout(triggerIdling, 1000 * 60 * IdleMinutes, win);
+}
+
+// for when it detects media playing, use a longer delay.
+const resetIdlingExtended = (win) => {
+    clearIdling();
+    idleId = setTimeout(triggerIdling, 1000 * 60 * ExtendedIdleMinutes, win);
 }
 
 const triggerIdling = (win) => {
@@ -80,12 +96,20 @@ const updateBrowserView = (win, button) => {
     currentView.webContents.on('did-navigate', (event) => {
         updateBackButton(win);
     });
+    currentView.webContents.on('media-started-playing', (event) => {
+        resetIdlingExtended(win);
+    });
+    currentView.webContents.on('media-paused', (event) => {
+        resetIdling(win);
+    });
     currentView.setBounds({ x: padding, y: padding, width: win.getSize()[0] - 2*padding, height: win.getSize()[1] - bottomPadding });
     currentView.webContents.loadURL(url).then(() => {
         updateBackButton(win);
         win.setBrowserView(currentView);
         resetIdling(win);
+        currentView.webContents.openDevTools();
     });
+    currentView.on
 }
 
 const updateBackButton = (win) => {
