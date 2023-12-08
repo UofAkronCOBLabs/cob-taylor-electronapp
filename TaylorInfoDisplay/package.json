@@ -9,6 +9,8 @@
   "author": "sa_cjf107",
   "license": "ISC",
   "devDependencies": {
-    "electron": "^26.6.1"
+    "@electron-forge/cli": "^7.2.0",
+    "electron": "^26.6.2",
+    "electron-winstaller": "^5.2.1"
   }
 }

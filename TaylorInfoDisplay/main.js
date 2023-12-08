@@ -48,6 +48,9 @@ const createWindow = () => {
     ipcMain.on('webview-scrolled', (event) => {
         resetIdling(win);
     });
+    ipcMain.on('browser-animation-ready', (event) => {
+        win.setBrowserView(currentView);
+    });
 
     win.loadFile('index.html');
     return win;
@@ -105,11 +108,9 @@ const updateBrowserView = (win, button) => {
     currentView.setBounds({ x: padding, y: padding, width: win.getSize()[0] - 2*padding, height: win.getSize()[1] - bottomPadding });
     currentView.webContents.loadURL(url).then(() => {
         updateBackButton(win);
-        win.setBrowserView(currentView);
         resetIdling(win);
-        currentView.webContents.openDevTools();
+        win.webContents.send('finish-loading');
     });
-    currentView.on
 }
 
 const updateBackButton = (win) => {

@@ -15,4 +15,10 @@ window.electronAPI.handleDisableBackButton((event, disable) => {
     } else {
         document.getElementById("url-back-button").classList.remove("disabled");
     }
-})
+});
+window.electronAPI.handleFinishLoading((event) => {
+    document.getElementById("loading-box").classList.add("disabled");
+});
+document.getElementById("browser-box").addEventListener('animationend', (event) => {
+    window.electronAPI.animationReady();
+});
