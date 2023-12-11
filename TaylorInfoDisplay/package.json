@@ -4,13 +4,22 @@
   "description": "Interactive Information Display in the Taylor Institute",
   "main": "main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "electron-forge start",
+    "package": "electron-forge package",
+    "make": "electron-forge make"
   },
   "author": "sa_cjf107",
   "license": "ISC",
   "devDependencies": {
     "@electron-forge/cli": "^7.2.0",
-    "electron": "^26.6.2",
-    "electron-winstaller": "^5.2.1"
+    "@electron-forge/maker-deb": "^7.2.0",
+    "@electron-forge/maker-rpm": "^7.2.0",
+    "@electron-forge/maker-squirrel": "^7.2.0",
+    "@electron-forge/maker-zip": "^7.2.0",
+    "@electron-forge/plugin-auto-unpack-natives": "^7.2.0",
+    "electron": "^26.6.2"
+  },
+  "dependencies": {
+    "electron-squirrel-startup": "^1.0.0"
   }
 }

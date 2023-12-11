@@ -2,6 +2,8 @@ const {app, BrowserWindow, ipcMain, BrowserView} = require('electron');
 const { clear } = require('node:console');
 const path = require('node:path');
 
+if (require('electron-squirrel-startup')) app.quit();
+
 const buttonUrls = [
     'https://www.uakron.edu/cba/centers-and-institutes/taylor/index.dot',
     'https://www.uakron.edu/cba/centers-and-institutes/taylor/index.dot',
