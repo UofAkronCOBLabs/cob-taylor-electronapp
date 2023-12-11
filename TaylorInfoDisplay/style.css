@@ -56,6 +56,17 @@
     background-blend-mode: normal;
     background-size: 150px 180px;
     background-repeat: repeat;
+    animation: 6s linear 0s infinite;
+    animation-name: background-moving;
+}
+
+@keyframes background-moving {
+    from {
+        background-position: 75px 0, 0 270px, 0 90px, 0 180px;
+    }
+    to {
+        background-position: 75px 180px, 0 90px, 0 270px, 0 0px;
+    }
 }
 
 .bg-blue {
