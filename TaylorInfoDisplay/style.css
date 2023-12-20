@@ -51,8 +51,8 @@
 .bg-ua {
     background-color: #041E42;
     opacity: 1;
-    background-image: url("assets/ualogo_bblue.svg"), url("assets/ualogo_bblue.svg");
-    background-position: 75px 0, 0px 90px, 0 90px, 0 0;
+    background-image: url("assets/ualogo_bblue.svg")/*, url("assets/ualogo_bblue.svg")*/;
+    background-position: 75px 0, 0 90px, 0 90px, 150px 0;
     background-blend-mode: normal;
     background-size: 150px 180px;
     background-repeat: repeat;
@@ -62,10 +62,10 @@
 
 @keyframes background-moving {
     from {
-        background-position: 75px 0, 0 270px, 0 90px, 0 180px;
+        background-position: 75px 0, 0 270px, 150px 90px, 150px 180px;
     }
     to {
-        background-position: 75px 180px, 0 90px, 0 270px, 0 0px;
+        background-position: 225px 180px, 150px 90px, 0 270px, 0 0px;
     }
 }
 
@@ -220,32 +220,32 @@
 }
 
 .loadingBox {
-    width: 600px;
-    height: 150px;
+    width: 275px;
+    height: 100px;
     vertical-align: top;
     display: inline-block;
     box-sizing: border-box;
-    padding: 15px;
+    padding: 10px;
     margin: 0;
     color: #FFFFFF;
     position: relative;
-    top: 0;
-    left: calc(50% - 300px);
+    top: 25px;
+    left: 0;
 }
 
 .loadingText {
     vertical-align: middle;
     display: inline-block;
-    text-align: center;
+    text-align: left;
     margin: auto;
     padding: 15px;
     position: relative;
     left: 0;
-    width: 300px;
-    height: 90px;
-    font-weight: 700;
-    font-size: 2.5em;
-    line-height: 90px;
+    width: min-content;
+    height: 50px;
+    font-weight: 600;
+    font-size: 2em;
+    line-height: 50px;
 }
 
 .loadingIconBox {

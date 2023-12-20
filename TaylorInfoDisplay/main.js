@@ -33,7 +33,7 @@ const createWindow = () => {
         resizable: false,
         kiosk: true,
         autoHideMenuBar: true,
-        alwaysOnTop: false
+        alwaysOnTop: true
     });
 
     ipcMain.on('button-click', (event, button) => {
