@@ -23,7 +23,7 @@ const viewPrefs = {
 }
 
 const createWindow = () => {
-    const win = new BrowserWindow({
+    const win = new BrowserWindow({ 
         minWidth: 600,
         minHeight: 400,
         webPreferences: {
