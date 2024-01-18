@@ -27,14 +27,14 @@
     border-style: solid; */
 }
 .title {
-    margin: 48px auto;
+    margin: 3px auto;
     width: fit-content;
     padding: 24px 30px;
     text-align: center;
     display: block;
     font-weight: 700;
     color: white;
-    font-size: 36px;
+    font-size: 50px;
     backdrop-filter: blur(4px) saturate(100%) brightness(30%);
     box-shadow: 0 0 12px #041E42;
     user-select: none;
@@ -100,7 +100,8 @@
 }
 
 .buttonsTable td {
-    padding: 24px;
+    /*Old: padding: 24px;*/
+    padding: 48px;
 }
 
 .buttonsTable td div.btn-img {
