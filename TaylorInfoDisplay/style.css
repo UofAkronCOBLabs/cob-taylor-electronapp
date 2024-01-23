@@ -16,7 +16,7 @@
 
 .header {
     padding: 0 10px 10px 10px;
-    margin: 12px auto;
+    margin: 150px auto;
     color: #000;
     width: 100%;
     box-sizing: border-box;
@@ -27,8 +27,10 @@
     border-style: solid; */
 }
 .title {
+    /*Orignial margin: 3px auto;*/
     margin: 3px auto;
     width: fit-content;
+    /*padding: 24px 30px;*/
     padding: 24px 30px;
     text-align: center;
     display: block;
@@ -101,7 +103,7 @@
 
 .buttonsTable td {
     /*Old: padding: 24px;*/
-    padding: 48px;
+    padding: 28px;
 }
 
 .buttonsTable td div.btn-img {
