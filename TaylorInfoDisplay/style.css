@@ -15,8 +15,8 @@
 }
 
 .header {
-    padding: 0 10px 10px 10px;
-    margin: 150px auto;
+    padding: 0px 10px 10px 10px;
+    margin: 130px auto;
     color: #000;
     width: 100%;
     box-sizing: border-box;
@@ -27,10 +27,8 @@
     border-style: solid; */
 }
 .title {
-    /*Orignial margin: 3px auto;*/
     margin: 3px auto;
     width: fit-content;
-    /*padding: 24px 30px;*/
     padding: 24px 30px;
     text-align: center;
     display: block;
@@ -92,7 +90,7 @@
 }
 
 .bodyDiv {
-    padding: 10px 40px;
+    padding: 215px 39px;
 }
 
 .buttonsTable {
@@ -102,24 +100,27 @@
 }
 
 .buttonsTable td {
-    /*Old: padding: 24px;*/
-    padding: 28px;
+    /*Old: padding: 24px; spacing between buttons*/
+    padding: 5px;
 }
 
 .buttonsTable td div.btn-img {
     user-select: none;
-    padding: 24px;
-    min-width: 20vmin;
-    min-height: 20vmin;
+    padding: 2px;
+    min-width: 30vmin;
+    min-height: 30vmin;
     margin: 1px;
+    right: 5%;
     backdrop-filter: blur(4px) saturate(0%) brightness(100%);
-    background-image: linear-gradient(0deg, #004C9D, #041E42); 
+    background-image: linear-gradient(0deg, #004C9D, #041E42);
     background-position: 0 0;
     background-size: 100% 100%;
     box-shadow: 4px 4px 8px #000;
     color: white;
     position: relative;
     cursor: pointer;
+    /*Rounded corners*/
+    border-radius: 10px;
 }
 
 .buttonsTable td div.btn-img div {
