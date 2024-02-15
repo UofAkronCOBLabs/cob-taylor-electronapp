@@ -30,6 +30,8 @@
     margin: 3px auto;
     width: fit-content;
     padding: 24px 30px;
+    position: relative;
+    bottom: 350px;
     text-align: center;
     display: block;
     font-weight: 700;
