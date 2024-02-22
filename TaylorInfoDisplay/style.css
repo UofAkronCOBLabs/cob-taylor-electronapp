@@ -26,21 +26,12 @@
     border-color: #041E42;
     border-style: solid; */
 }
-.title {
-    margin: 3px auto;
-    width: fit-content;
-    padding: 24px 30px;
-    position: relative;
-    bottom: 350px;
-    text-align: center;
-    display: block;
-    font-weight: 700;
-    color: white;
-    font-size: 50px;
-    backdrop-filter: blur(4px) saturate(100%) brightness(30%);
-    box-shadow: 0 0 12px #041E42;
-    user-select: none;
+.title img{
+    height: 200px; 
+    width: 800px; 
+
 }
+
 .bg-gold {
     background-color: #b9ad86;
     opacity: 1;
@@ -51,7 +42,8 @@
 }
 
 .bg-ua {
-    background-color: #041E42;
+    /*background-color: #041E42;*/
+    background-color: #e1dbc6;
     opacity: 1;
     background-image: url("assets/ualogo_bblue.svg")/*, url("assets/ualogo_bblue.svg")*/;
     background-position: 75px 0, 0 90px, 0 90px, 150px 0;
@@ -121,8 +113,7 @@
     color: white;
     position: relative;
     cursor: pointer;
-    /*Rounded corners*/
-    border-radius: 10px;
+    border-radius: 15px;
 }
 
 .buttonsTable td div.btn-img div {
