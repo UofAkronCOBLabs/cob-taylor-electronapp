@@ -4,7 +4,7 @@
     box-sizing: border-box;
     padding: 0;
     margin: 0;
-    font-family:Arial, Helvetica, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     overflow-x: hidden;
     overflow-y: hidden;
 }
@@ -26,10 +26,12 @@
     border-color: #041E42;
     border-style: solid; */
 }
-.title img{
-    height: 200px; 
-    width: 800px; 
-
+.title img {
+    height: 250px;
+    width: 850px;
+    margin: 0px auto;
+    display: block;
+    right: 50%;
 }
 
 .bg-gold {
@@ -52,6 +54,7 @@
     background-repeat: repeat;
     animation: 6s linear 0s infinite;
     animation-name: background-moving;
+    backdrop-filter: blur(1.1px);
 }
 
 @keyframes background-moving {
@@ -84,7 +87,7 @@
 }
 
 .bodyDiv {
-    padding: 215px 39px;
+    padding: 350px 39px;
 }
 
 .buttonsTable {
@@ -104,7 +107,7 @@
     min-width: 30vmin;
     min-height: 30vmin;
     margin: 1px;
-    right: 5%;
+    right: 6%;
     backdrop-filter: blur(4px) saturate(0%) brightness(100%);
     background-image: linear-gradient(0deg, #004C9D, #041E42);
     background-position: 0 0;
@@ -127,8 +130,6 @@
 }
 
 .buttonsTable td div.btn-img:hover {
-    left: 2px;
-    top: 2px;
     box-shadow: 2px 2px 4px #000;
 }
 
