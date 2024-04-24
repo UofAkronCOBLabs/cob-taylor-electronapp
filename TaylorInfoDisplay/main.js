@@ -8,7 +8,6 @@ const buttonUrls = [
     'https://www.uakron.edu/cba/centers-and-institutes/taylor/index.dot',
     'https://www.uakron.edu/cba/centers-and-institutes/taylor/about/',
     'https://www.uakron.edu/cba/centers-and-institutes/taylor/facilities/',
-
     'https://www.uakron.edu/cba/about-us/advisory-boards/taylor-institute.dot',
     'https://www.uakron.edu/cba/about-us/directory/marketing.dot',
     'https://www.uakron.edu/cba/departments/marketing/marketing-programs.dot'
